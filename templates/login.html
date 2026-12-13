@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | CalcBREAD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+    <h1 class="text-2xl font-bold mb-1">Sign In</h1>
+    <p class="text-sm text-slate-400 mb-6">Access your calculation dashboard and profile.</p>
+
+    <div id="alert-box" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label for="username" class="block text-sm font-medium text-slate-300 mb-1">Username</label>
+        <input id="username" name="username" type="text" required
+          class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-indigo-500" />
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium text-slate-300 mb-1">Password</label>
+        <input id="password" name="password" type="password" required
+          class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-indigo-500" />
+      </div>
+      <button type="submit" id="login-btn"
+        class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold text-white transition">
+        Sign In
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-slate-400">
+      Need an account? <a href="/register" class="text-indigo-400 hover:underline">Register</a>
+    </p>
+  </div>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const alertBox = document.getElementById("alert-box");
+
+    function showAlert(msg, isError = true) {
+      alertBox.textContent = msg;
+      alertBox.className = isError
+        ? "mb-4 p-3 rounded-lg text-sm bg-rose-500/15 border border-rose-500/40 text-rose-300"
+        : "mb-4 p-3 rounded-lg text-sm bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch("/users/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAlert(data.detail || "Invalid credentials.");
+          return;
+        }
+        localStorage.setItem("access_token", data.access_token);
+        showAlert("Signed in! Loading dashboard...", false);
+        setTimeout(() => { window.location.href = "/dashboard"; }, 400);
+      } catch (err) {
+        showAlert("Network error while signing in.");
+      }
+    });
+  </script>
+</body>
+</html>
