@@ -21,3 +21,8 @@ Full-stack FastAPI and PostgreSQL web application featuring JWT authentication, 
 
 ```bash
 docker compose up -d --build
+## Project Reflection
+
+Putting together my IS 601 final project finally made it all come together. I finally understand how the backend API, database, and frontend interact to make up a functional application. Updating the user profile information, passwords, activity monitoring, and additional math capabilities, such as power and modulo, in my Calculation BREAD application made it clear how critical the interactions between these components are. Every time a password is updated or a calculation is run, the frontend form, Pydantic validator, SQLAlchemy model, and PostgreSQL database stay in sync to ensure no conflicts arise.
+
+During the development and deployment process, I encountered a few annoying roadblocks. First, the connection to my local database refused to work because of a driver URI issue. After that, my landing page template stopped working and rendered raw text until I rewrote the HTML cleanly and rebuilt my Docker image. Also, my GitHub Actions build was a real pain at first, as my deployment job failed because of a missing Dockerfile commit and an environment gate blocking Docker Hub credentials. Once I deleted the environment gate, committed the missing container files, and tested my password hashing with bcrypt and token resets, I learned that troubleshooting bugs is not a guessing game.
