@@ -21,21 +21,3 @@ Full-stack FastAPI and PostgreSQL web application featuring JWT authentication, 
 
 ```bash
 docker compose up -d --build
-```
-
-2. Verify both containers are running and healthy:
-
-```bash
-docker compose ps
-```
-
-3. Open the application in your browser at `http://localhost:8000` (interactive API docs at `http://localhost:8000/docs`).
-
-## Running Tests Locally
-
-Activate the Python virtual environment and run the full unit, integration, and Playwright end-to-end test suite against PostgreSQL:
-
-```bash
-source venv/bin/activate
-pytest -v -W ignore --cov=app --cov-report=term-missing
-```
