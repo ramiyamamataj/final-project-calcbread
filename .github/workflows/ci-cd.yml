@@ -51,7 +51,6 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    environment: production
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     steps:
       - name: Checkout repository
